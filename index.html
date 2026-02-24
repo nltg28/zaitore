@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaitore | 全自動在庫・会計プラットフォーム</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="charts.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- サイドバー -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">📦</span>
+                <span class="logo-text">Zaitore</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#dashboard" class="nav-item active" id="nav-dashboard">
+                    <span class="icon">📊</span> ダッシュボード
+                </a>
+                <a href="#scan" class="nav-item" id="nav-scan">
+                    <span class="icon">📸</span> スキャンセンター
+                </a>
+                <a href="#inventory" class="nav-item" id="nav-inventory">
+                    <span class="icon">📋</span> 在庫・利益一覧
+                </a>
+                <a href="#tax" class="nav-item" id="nav-tax">
+                    <span class="icon">📄</span> 確定申告
+                </a>
+                <a href="#analytics" class="nav-item" id="nav-analytics">
+                    <span class="icon">📈</span> 分析レポート
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">👤</div>
+                    <div class="user-info">
+                        <p class="user-name">ゲストユーザー</p>
+                        <p class="user-status">Free Plan</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- メインコンテンツ -->
+        <main class="main-content">
+            <!-- ダッシュボードセクション -->
+            <section id="dashboard-section" class="content-section">
+                <header class="section-header">
+                    <h1>ダッシュボード</h1>
+                    <p class="subtitle">今月の成果をひと目で確認</p>
+                </header>
+
+                <div class="stats-grid">
+                    <div class="stat-card accent-blue">
+                        <p class="stat-label">今月の利益</p>
+                        <h2 class="stat-value" id="monthly-profit">¥0</h2>
+                        <p class="stat-sub" id="monthly-profit-sub">&nbsp;</p>
+                    </div>
+                    <div class="stat-card accent-purple">
+                        <p class="stat-label">在庫総額（仕入時）</p>
+                        <h2 class="stat-value" id="inventory-value">¥0</h2>
+                        <p class="stat-count" id="inventory-count">0 点</p>
+                    </div>
+                    <div class="stat-card accent-green">
+                        <p class="stat-label">購入総件数</p>
+                        <h2 class="stat-value" id="total-items">0</h2>
+                        <p class="stat-hint">仕入済み全商品</p>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <div class="activity-header">
+                        <h3>最近の履歴</h3>
+                        <span class="activity-badge" id="activity-count"></span>
+                    </div>
+                    <div id="activity-list">
+                        <!-- app.js が動的に展開 -->
+                        <div class="empty-state" id="activity-empty">
+                            <p>履歴がありません。レシートをスキャンして始めましょう。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- スキャンセンターセクション (Hidden) -->
+            <section id="scan-section" class="content-section hidden">
+                <header class="section-header">
+                    <h1>スキャンセンター</h1>
+                    <p class="subtitle">レシートや買取り明細を一括解析</p>
+                </header>
+
+                <div class="upload-zone" id="drop-zone">
+                    <div class="upload-icon">📸</div>
+                    <h3>ファイルをドラッグ＆ドロップ</h3>
+                    <p>またはファイルを選択してください</p>
+                    <input type="file" id="file-input" multiple accept="image/*" hidden>
+                    <button class="btn btn-primary"
+                        onclick="document.getElementById('file-input').click()">ファイルを選択</button>
+                </div>
+            </section>
+
+            <!-- 在庫・利益一覧セクション (Hidden) -->
+            <section id="inventory-section" class="content-section hidden">
+                <header class="section-header">
+                    <h1>在庫・利益一覧</h1>
+                    <p class="subtitle">仕入れ価格と想定利益の管理</p>
+                </header>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>仕入日</th>
+                                <th>商品名</th>
+                                <th>仕入先</th>
+                                <th>仕入価格</th>
+                                <th>利益</th>
+                                <th>アクション</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-table-body">
+                            <!-- データがここに挿入される -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 確定申告セクション (Hidden) -->
+            <section id="tax-section" class="content-section hidden">
+                <header class="section-header">
+                    <h1>確定申告サポート</h1>
+                    <p class="subtitle">棚卸資産の計算とデータ出力</p>
+                </header>
+
+                <div class="tax-cards">
+                    <div class="tax-card">
+                        <h3>期末棚卸資産</h3>
+                        <p class="tax-value" id="tax-inventory-value">¥0</p>
+                        <p class="tax-desc">現在庫の合計仕入額を自動計算します。</p>
+                    </div>
+                    <div class="tax-card">
+                        <h3>データエクスポート</h3>
+                        <p class="tax-desc">会計ソフト（freee, マネーフォワード等）向けのCSVを出力します。</p>
+                        <button class="btn btn-secondary" onclick="exportCSV()">CSVエクスポート</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 分析レポートセクション (Hidden) -->
+            <section id="analytics-section" class="content-section hidden">
+                <header class="section-header">
+                    <h1>分析レポート</h1>
+                    <p class="subtitle">仕入れ・在庫・売上のトレンドを多角的に分析</p>
+                </header>
+
+                <!-- グラフ切り替えタブ -->
+                <div class="chart-tabs">
+                    <button class="chart-tab active" data-chart="trend">月別仕入れ推移</button>
+                    <button class="chart-tab" data-chart="store">仕入先別割合</button>
+                    <button class="chart-tab" data-chart="category">カテゴリ別在庫額</button>
+                    <button class="chart-tab" data-chart="weekly">週別スキャン件数</button>
+                </div>
+
+                <!-- グラフ表示エリア -->
+                <div class="chart-panel">
+                    <!-- 月別仕入れ推移（折れ線）-->
+                    <div class="chart-card" id="chart-trend">
+                        <h3 class="chart-title">月別仕入れ推移</h3>
+                        <p class="chart-desc">過去6ヶ月の月別仕入れ総額の推移</p>
+                        <div class="chart-wrapper">
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- 仕入先別割合（ドーナツ）-->
+                    <div class="chart-card hidden" id="chart-store">
+                        <h3 class="chart-title">仕入先別割合</h3>
+                        <p class="chart-desc">仕入れ先ごとの仕入れ額構成比</p>
+                        <div class="chart-wrapper chart-wrapper--doughnut">
+                            <canvas id="storeChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- カテゴリ別在庫額（棒グラフ）-->
+                    <div class="chart-card hidden" id="chart-category">
+                        <h3 class="chart-title">カテゴリ別在庫額</h3>
+                        <p class="chart-desc">商品カテゴリ別の現在庫仕入れ総額</p>
+                        <div class="chart-wrapper">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- 週別スキャン件数（エリア）-->
+                    <div class="chart-card hidden" id="chart-weekly">
+                        <h3 class="chart-title">週別スキャン件数</h3>
+                        <p class="chart-desc">過去4週間のスキャン件数の推移</p>
+                        <div class="chart-wrapper">
+                            <canvas id="weeklyChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- サマリーカード -->
+                <div class="analytics-summary">
+                    <div class="summary-card">
+                        <p class="summary-label">最多仕入先</p>
+                        <p class="summary-value" id="top-store">—</p>
+                    </div>
+                    <div class="summary-card">
+                        <p class="summary-label">平均仕入単価</p>
+                        <p class="summary-value" id="avg-price">—</p>
+                    </div>
+                    <div class="summary-card">
+                        <p class="summary-label">総仕入件数</p>
+                        <p class="summary-value" id="total-count">—</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- 通知コンテナ -->
+    <div id="notification-container" class="notification-container"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,149 @@
+/* ==========================================================
+   Zaitore Charts CSS — Premium Dark Theme v2
+   ========================================================== */
+
+/* ================================
+   チャートタブ
+   ================================ */
+.chart-tabs {
+    display: flex;
+    gap: 0.25rem;
+    margin-bottom: 1.5rem;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 0.75rem;
+    padding: 0.3rem;
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.chart-tab {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0.55rem 1.1rem;
+    border-radius: 0.55rem;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+}
+
+.chart-tab:hover {
+    color: #f1f5f9;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.chart-tab.active {
+    background: rgba(56, 189, 248, 0.15);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+/* ================================
+   チャートカード
+   ================================ */
+.chart-card {
+    background: #111827;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 1.25rem;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    animation: chartFadeIn 0.3s ease;
+}
+
+.chart-card.hidden {
+    display: none;
+}
+
+@keyframes chartFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.chart-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #f1f5f9;
+    margin-bottom: 0.25rem;
+    letter-spacing: -0.02em;
+}
+
+.chart-desc {
+    color: #4b5a6e;
+    font-size: 0.82rem;
+    margin-bottom: 1.75rem;
+}
+
+.chart-wrapper {
+    position: relative;
+    width: 100%;
+    max-height: 340px;
+}
+
+.chart-wrapper canvas {
+    max-height: 340px;
+}
+
+.chart-wrapper--doughnut {
+    max-height: 300px;
+    display: flex;
+    justify-content: center;
+}
+
+.chart-wrapper--doughnut canvas {
+    max-height: 300px;
+    max-width: 500px;
+}
+
+/* ================================
+   分析サマリーカード
+   ================================ */
+.analytics-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.summary-card {
+    background: #111827;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 0.875rem;
+    padding: 1.25rem 1.5rem;
+    text-align: center;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.summary-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(56, 189, 248, 0.2);
+}
+
+.summary-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #4b5a6e;
+    margin-bottom: 0.6rem;
+}
+
+.summary-value {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #c084fc;
+    letter-spacing: -0.02em;
+}
